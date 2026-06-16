@@ -140,15 +140,22 @@ button {
   min-width: 156px;
   height: 56px;
   padding: 0 28px;
-  border: 1px solid rgba(227, 189, 118, .5);
+  border: 1px solid rgba(220, 190, 255, .58);
   border-radius: 999px;
-  background: rgba(96, 41, 31, .82);
-  box-shadow: 0 14px 42px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.1);
+  background: rgba(95, 55, 160, .84);
+  box-shadow: 0 14px 42px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.16);
   color: #fff3dc;
   transform: translate(-50%, -50%);
   backdrop-filter: blur(18px);
   font: 780 17px/1 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   letter-spacing: .08em;
+  transition: transform 160ms var(--ease), filter 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+
+.start-fallback:active {
+  transform: translate(-50%, -50%) scale(.96);
+  filter: brightness(1.1);
+  box-shadow: 0 9px 28px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18);
 }
 
 .start-fallback:disabled {
@@ -180,7 +187,7 @@ button {
 
 .final-message {
   position: absolute;
-  top: 27%;
+  top: 24%;
   left: 50%;
   z-index: 7;
   width: min(78vw, 330px);
@@ -190,15 +197,17 @@ button {
   text-align: center;
   transform: translate(-50%, 10px);
   text-shadow: 0 3px 18px rgba(0,0,0,.55);
-  font: 650 23px/1.55 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 650 27px/1.52 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   letter-spacing: .04em;
   transition: opacity 560ms var(--ease), transform 560ms var(--ease);
 }
 
 .final-message div + div {
-  margin-top: 5px;
-  font-size: 15px;
+  margin-top: 4px;
+  padding-right: 22px;
+  font-size: inherit;
   font-weight: 620;
+  text-align: right;
   letter-spacing: .06em;
 }
 
@@ -287,6 +296,11 @@ button {
   opacity: 1;
   pointer-events: auto;
   transform: translateX(-50%) translateY(0);
+}
+
+.gift.finished .replay:active {
+  transform: translateX(-50%) translateY(0) scale(.96);
+  filter: brightness(1.1);
 }
 
 .gift.finished .progress {
