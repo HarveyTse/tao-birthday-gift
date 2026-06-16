@@ -1,0 +1,311 @@
+:root {
+  color-scheme: dark;
+  --text: #fff3dc;
+  --gold: #e3bd76;
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #050100;
+  color: var(--text);
+  font-family: ui-serif, "Songti SC", "Noto Serif SC", STSong, serif;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #050100;
+  touch-action: pan-y;
+}
+
+.gift::before {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: #050100;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms linear;
+}
+
+.gift.awaiting-start::before {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gift.awaiting-start .shade,
+.gift.awaiting-start .grain,
+.gift.awaiting-start .final-message,
+.gift.awaiting-start .replay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slides,
+.slide,
+.shade,
+.grain {
+  position: absolute;
+  inset: 0;
+}
+
+.opening-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  transform: scale(1.01);
+  transition: opacity 360ms var(--ease);
+}
+
+.slide {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  transform: translateX(0) scale(1.035);
+  transition:
+    opacity 900ms var(--ease),
+    transform 1600ms var(--ease);
+  will-change: opacity, transform;
+}
+
+.gift:not(.opening-ready) .slide[data-opening].active {
+  opacity: 0;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.slide.out-left {
+  transform: translateX(-3.4%) scale(1.02);
+}
+
+.slide.out-right {
+  transform: translateX(3.4%) scale(1.02);
+}
+
+.shade {
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.08) 46%, rgba(0,0,0,.32) 100%),
+    radial-gradient(circle at 50% 82%, transparent 0 44%, rgba(0,0,0,.34) 100%);
+}
+
+.grain {
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: screen;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.start-fallback {
+  position: absolute;
+  left: 50%;
+  top: 75%;
+  z-index: 12;
+  display: none;
+  min-width: 156px;
+  height: 56px;
+  padding: 0 28px;
+  border: 1px solid rgba(227, 189, 118, .5);
+  border-radius: 999px;
+  background: rgba(96, 41, 31, .82);
+  box-shadow: 0 14px 42px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.1);
+  color: #fff3dc;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(18px);
+  font: 780 17px/1 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: .08em;
+}
+
+.start-fallback:disabled {
+  cursor: wait;
+}
+
+.gift.loading .start-fallback::before {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin-right: 8px;
+  border: 2px solid rgba(255, 243, 220, .35);
+  border-top-color: rgba(255, 243, 220, .95);
+  border-radius: 50%;
+  content: "";
+  animation: spin 840ms linear infinite;
+}
+
+.gift.awaiting-start .start-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gift.awaiting-start .progress,
+.gift.needs-tap .progress {
+  opacity: 0;
+}
+
+.final-message {
+  position: absolute;
+  top: 27%;
+  left: 50%;
+  z-index: 7;
+  width: min(78vw, 330px);
+  color: rgba(255, 243, 220, .94);
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  transform: translate(-50%, 10px);
+  text-shadow: 0 3px 18px rgba(0,0,0,.55);
+  font: 650 23px/1.55 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: .04em;
+  transition: opacity 560ms var(--ease), transform 560ms var(--ease);
+}
+
+.final-message div + div {
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: .06em;
+}
+
+.gift.finished .final-message {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.progress {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+}
+
+.progress span {
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 243, 220, 0.22);
+  overflow: hidden;
+}
+
+.progress span::after {
+  display: block;
+  width: var(--fill, 0%);
+  height: 100%;
+  border-radius: inherit;
+  content: "";
+  background: linear-gradient(90deg, #f35a3e, var(--gold));
+}
+
+.progress span.complete::after {
+  width: 100%;
+}
+
+.progress span.active::after {
+  animation: fill var(--progress-duration, 1600ms) linear both;
+}
+
+.progress span.video-progress::after {
+  width: var(--video-fill, 0%);
+  animation: none;
+}
+
+.replay {
+  position: absolute;
+  left: 50%;
+  bottom: max(54px, calc(env(safe-area-inset-bottom) + 42px));
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 102px;
+  height: 38px;
+  padding: 0 16px 0 14px;
+  border: 1px solid rgba(227, 189, 118, .42);
+  border-radius: 999px;
+  background: rgba(20, 7, 4, .52);
+  box-shadow: 0 14px 42px rgba(0,0,0,.42);
+  color: #fff3dc;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(10px);
+  backdrop-filter: blur(18px);
+  font: 780 12px/1 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: .08em;
+  transition: opacity 420ms var(--ease), transform 420ms var(--ease);
+}
+
+.replay svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gift.finished .replay {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.gift.finished .progress {
+  opacity: .38;
+}
+
+@keyframes fill {
+  to { width: 100%; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (min-width: 720px) {
+  .gift {
+    left: 50%;
+    width: 430px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 1px rgba(227, 189, 118, .08), 0 0 110px rgba(0,0,0,.82);
+  }
+}

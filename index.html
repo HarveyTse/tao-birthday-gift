@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="涛，生日快乐。" />
+    <title>涛，生日快乐</title>
+    <link rel="preload" href="./assets/opening/opening-poster.jpg" as="image" />
+    <link rel="preload" href="./assets/slides-web/01.jpg" as="image" />
+    <link rel="preload" href="./assets/slides-web/02.jpg" as="image" />
+    <link rel="preload" href="./assets/slides-web/03.jpg" as="image" />
+    <link rel="preload" href="./assets/slides-web/04.jpg" as="image" />
+    <link rel="preload" href="./assets/slides-web/05.jpg" as="image" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="gift awaiting-start" aria-label="涛，生日快乐">
+      <div class="slides" aria-hidden="true">
+        <img class="opening-poster" src="./assets/opening/opening-poster.jpg" alt="" decoding="async" />
+        <video class="slide active" data-opening src="./assets/opening/opening-animation-web.mp4" poster="./assets/opening/opening-poster.jpg" muted playsinline preload="auto"></video>
+        <img class="slide" src="./assets/slides-web/01.jpg" alt="" decoding="async" />
+        <img class="slide" src="./assets/slides-web/02.jpg" alt="" decoding="async" />
+        <img class="slide" src="./assets/slides-web/05.jpg" alt="" decoding="async" />
+        <img class="slide" src="./assets/slides-web/04.jpg" alt="" decoding="async" />
+        <img class="slide" src="./assets/slides-web/03.jpg" alt="" decoding="async" />
+      </div>
+
+      <div class="shade" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div class="final-message" aria-hidden="true">
+        <div>涛，生日快乐</div>
+        <div>——谢海</div>
+      </div>
+
+      <button class="start-fallback" type="button" data-start aria-label="开始播放" disabled>
+        <span data-start-label>加载中...</span>
+      </button>
+
+      <div class="progress" aria-hidden="true">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <button class="replay" type="button" data-replay aria-label="再看一次">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7.2 7.1A7 7 0 1 1 5 12.2" />
+          <path d="M7.2 3.8v3.3h-3.3" />
+        </svg>
+        <span>再看一次</span>
+      </button>
+    </main>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
